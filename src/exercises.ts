@@ -1,6 +1,7 @@
 import { VerbGroups } from "./domain/models/VerbGroups.ts";
 
-export type Mode = "retrouver" | "conjuguer";
+export type FrenchMode = "retrouver" | "conjuguer";
+export type Mode = FrenchMode | "english";
 
 export const EXERCISES: Record<Mode, { title: string; instruction: string }> = {
   retrouver: {
@@ -11,6 +12,10 @@ export const EXERCISES: Record<Mode, { title: string; instruction: string }> = {
   conjuguer: {
     title: "Exercice 2 : conjuguer",
     instruction: "Conjugue chaque verbe avec le pronom et au temps indiqué.",
+  },
+  english: {
+    title: "Exercice 3 : anglais",
+    instruction: "Fill in the missing forms of each verb.",
   },
 };
 

@@ -1,9 +1,10 @@
 import type { ExerciseRow } from "./application/services/ExerciseGenerator.ts";
 import type { Tenses } from "./domain/models/Tenses.ts";
-import { EXERCISES, type Mode } from "./exercises.ts";
+import Cell from "./Cell.tsx";
+import { EXERCISES, type FrenchMode } from "./exercises.ts";
 
 type Props = {
-  mode: Mode;
+  mode: FrenchMode;
   rows: ExerciseRow[];
   tenses: Tenses[];
   hidden: boolean;
@@ -12,14 +13,9 @@ type Props = {
 
 // One printable page. `hidden` only applies on screen: every sheet is printed.
 function ExerciseSheet({ mode, rows, tenses, hidden, showSolutions }: Props) {
-  // A cell is either given to the student, or left for them to fill in.
-  // The expected answer can be shown on screen, but is never printed.
-  const cell = (content: string, given: boolean) => {
-    if (given) return content;
-    return showSolutions ? (
-      <span className="solution screen-only">{content}</span>
-    ) : null;
-  };
+  const cell = (content: string, given: boolean) => (
+    <Cell content={content} given={given} showSolutions={showSolutions} />
+  );
   const conjuguer = mode === "conjuguer";
 
   return (

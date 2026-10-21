@@ -65,6 +65,11 @@ button {
   margin-bottom: 16px;
 }
 
+/* Keeps its height, so the buttons below don't move between exercises. */
+.filters.hidden {
+  visibility: hidden;
+}
+
 .multi-select {
   position: relative;
   /* Shrink when both don't fit on one line, instead of wrapping. */

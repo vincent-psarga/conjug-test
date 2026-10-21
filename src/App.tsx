@@ -7,11 +7,19 @@ import {
 } from "./application/services/ExerciseGenerator.ts";
 import type { Tenses } from "./domain/models/Tenses.ts";
 import type { VerbGroups } from "./domain/models/VerbGroups.ts";
+import { generateEnglishExercise } from "./application/services/EnglishExerciseGenerator.ts";
+import EnglishSheet from "./EnglishSheet.tsx";
 import ExerciseSheet from "./ExerciseSheet.tsx";
-import { EXERCISES, GROUP_LABELS, type Mode } from "./exercises.ts";
+import {
+  EXERCISES,
+  GROUP_LABELS,
+  type FrenchMode,
+  type Mode,
+} from "./exercises.ts";
 import MultiSelect from "./MultiSelect.tsx";
 
 const MODES = Object.keys(EXERCISES) as Mode[];
+const FRENCH_MODES: FrenchMode[] = ["retrouver", "conjuguer"];
 
 // Each exercise gets its own rows so one sheet doesn't give away the other's answers.
 function generateSheets(tenses: Tenses[], groups: VerbGroups[]) {
@@ -27,6 +35,8 @@ function App() {
   const [groups, setGroups] = useState<VerbGroups[]>(ALL_GROUPS);
   const [showSolutions, setShowSolutions] = useState(false);
   const [sheets, setSheets] = useState(() => generateSheets(tenses, groups));
+  // Tenses and verb groups don't apply to the English exercise.
+  const [englishRows, setEnglishRows] = useState(generateEnglishExercise);
 
   const changeTenses = (next: Tenses[]) => {
     setTenses(next);
@@ -53,7 +63,7 @@ function App() {
             </button>
           ))}
         </div>
-        <div className="filters">
+        <div className={mode === "english" ? "filters hidden" : "filters"}>
           <MultiSelect
             label="Temps"
             legend="Temps utilisés dans l’exercice"
@@ -71,7 +81,12 @@ function App() {
           />
         </div>
         <div className="actions">
-          <button onClick={() => setSheets(generateSheets(tenses, groups))}>
+          <button
+            onClick={() => {
+              setSheets(generateSheets(tenses, groups));
+              setEnglishRows(generateEnglishExercise());
+            }}
+          >
             Nouvelle fiche
           </button>
           <button onClick={() => window.print()}>Imprimer</button>
@@ -84,7 +99,7 @@ function App() {
         </div>
       </header>
 
-      {MODES.map((m) => (
+      {FRENCH_MODES.map((m) => (
         <ExerciseSheet
           key={m}
           mode={m}
@@ -94,6 +109,11 @@ function App() {
           showSolutions={showSolutions}
         />
       ))}
+      <EnglishSheet
+        rows={englishRows}
+        hidden={mode !== "english"}
+        showSolutions={showSolutions}
+      />
     </main>
   );
 }
