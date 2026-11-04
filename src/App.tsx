@@ -9,6 +9,8 @@ import type { Tenses } from "./domain/models/Tenses.ts";
 import type { VerbGroups } from "./domain/models/VerbGroups.ts";
 import { generateEnglishExercise } from "./application/services/EnglishExerciseGenerator.ts";
 import EnglishSheet from "./EnglishSheet.tsx";
+import { generateGermanExercise } from "./application/services/GermanExerciseGenerator.ts";
+import GermanSheet from "./GermanSheet.tsx";
 import ExerciseSheet from "./ExerciseSheet.tsx";
 import {
   EXERCISES,
@@ -35,8 +37,9 @@ function App() {
   const [groups, setGroups] = useState<VerbGroups[]>(ALL_GROUPS);
   const [showSolutions, setShowSolutions] = useState(false);
   const [sheets, setSheets] = useState(() => generateSheets(tenses, groups));
-  // Tenses and verb groups don't apply to the English exercise.
+  // Tenses and verb groups don't apply to the English and German exercises.
   const [englishRows, setEnglishRows] = useState(generateEnglishExercise);
+  const [germanRows, setGermanRows] = useState(generateGermanExercise);
 
   const changeTenses = (next: Tenses[]) => {
     setTenses(next);
@@ -63,7 +66,13 @@ function App() {
             </button>
           ))}
         </div>
-        <div className={mode === "english" ? "filters hidden" : "filters"}>
+        <div
+          className={
+            FRENCH_MODES.includes(mode as FrenchMode)
+              ? "filters"
+              : "filters hidden"
+          }
+        >
           <MultiSelect
             label="Temps"
             legend="Temps utilisés dans l’exercice"
@@ -85,6 +94,7 @@ function App() {
             onClick={() => {
               setSheets(generateSheets(tenses, groups));
               setEnglishRows(generateEnglishExercise());
+              setGermanRows(generateGermanExercise());
             }}
           >
             Nouvelle fiche
@@ -112,6 +122,11 @@ function App() {
       <EnglishSheet
         rows={englishRows}
         hidden={mode !== "english"}
+        showSolutions={showSolutions}
+      />
+      <GermanSheet
+        rows={germanRows}
+        hidden={mode !== "german"}
         showSolutions={showSolutions}
       />
     </main>

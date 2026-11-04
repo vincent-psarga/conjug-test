@@ -1,7 +1,7 @@
 import { VerbGroups } from "./domain/models/VerbGroups.ts";
 
 export type FrenchMode = "retrouver" | "conjuguer";
-export type Mode = FrenchMode | "english";
+export type Mode = FrenchMode | "english" | "german";
 
 export const EXERCISES: Record<Mode, { title: string; instruction: string }> = {
   retrouver: {
@@ -17,6 +17,11 @@ export const EXERCISES: Record<Mode, { title: string; instruction: string }> = {
     title: "Exercice 3 : anglais",
     instruction:
       "Fill in the missing forms of each verb and translate it into French.",
+  },
+  german: {
+    title: "Exercice 4 : allemand",
+    instruction:
+      "Complète les formes manquantes de chaque verbe (à la 3e personne du singulier) et donne son sens en français.",
   },
 };
 
