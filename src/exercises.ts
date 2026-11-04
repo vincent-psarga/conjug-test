@@ -15,7 +15,8 @@ export const EXERCISES: Record<Mode, { title: string; instruction: string }> = {
   },
   english: {
     title: "Exercice 3 : anglais",
-    instruction: "Fill in the missing forms of each verb.",
+    instruction:
+      "Fill in the missing forms of each verb and translate it into French.",
   },
 };
 

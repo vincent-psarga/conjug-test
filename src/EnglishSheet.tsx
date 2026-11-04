@@ -36,6 +36,7 @@ function EnglishSheet({ rows, hidden, showSolutions }: Props) {
             {ENGLISH_FORMS.map((form) => (
               <th key={form}>{HEADERS[form]}</th>
             ))}
+            <th>Traduction</th>
           </tr>
         </thead>
         <tbody>
@@ -50,6 +51,13 @@ function EnglishSheet({ rows, hidden, showSolutions }: Props) {
                   />
                 </td>
               ))}
+              <td>
+                <Cell
+                  content={row.verb.french}
+                  given={false}
+                  showSolutions={showSolutions}
+                />
+              </td>
             </tr>
           ))}
         </tbody>

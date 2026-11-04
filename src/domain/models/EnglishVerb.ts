@@ -3,6 +3,8 @@ export type EnglishVerb = {
   infinitive: string;
   pastSimple: string;
   pastParticiple: string;
+  // Never given to the student, they always have to find it.
+  french: string;
 };
 
 export type EnglishForms = "infinitive" | "pastSimple" | "pastParticiple";
