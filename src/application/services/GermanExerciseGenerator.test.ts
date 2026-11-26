@@ -9,7 +9,8 @@ const RUNS = 50;
 describe("German verbs", () => {
   it("has a perfect made of an auxiliary and a past participle", () => {
     for (const verb of GERMAN_VERBS) {
-      expect(verb.perfect).toMatch(/^(hat|ist) ge\S+$/);
+      // Verbs with an inseparable prefix (vergessen, verstehen) take no "ge-".
+      expect(verb.perfect).toMatch(/^(hat|ist) (ge|be|emp|ent|er|ver|zer)\S+$/);
     }
   });
 });
@@ -24,12 +25,13 @@ describe("generateGermanExercise", () => {
   });
 
   it("gives each form to the student about as often as the others", () => {
+    const evenShare = GERMAN_VERBS.length / GERMAN_FORMS.length;
     for (let run = 0; run < RUNS; run++) {
       const given = generateGermanExercise().map((row) => row.given);
       for (const form of GERMAN_FORMS) {
         const count = given.filter((g) => g === form).length;
-        expect(count).toBeGreaterThanOrEqual(1);
-        expect(count).toBeLessThanOrEqual(2);
+        expect(count).toBeGreaterThanOrEqual(Math.floor(evenShare));
+        expect(count).toBeLessThanOrEqual(Math.ceil(evenShare));
       }
     }
   });

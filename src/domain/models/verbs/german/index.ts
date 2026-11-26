@@ -14,4 +14,13 @@ export const GERMAN_VERBS: readonly GermanVerb[] = [
   verb("essen", "isst", "aß", "hat gegessen", "manger"),
   verb("trinken", "trinkt", "trank", "hat getrunken", "boire"),
   verb("gehen", "geht", "ging", "ist gegangen", "aller"),
+  verb("fahren", "fährt", "fuhr", "ist gefahren", "aller (en véhicule)"),
+  verb("schlafen", "schläft", "schlief", "hat geschlafen", "dormir"),
+  verb("sehen", "sieht", "sah", "hat gesehen", "voir"),
+  verb("vergessen", "vergisst", "vergaß", "hat vergessen", "oublier"),
+  verb("verstehen", "versteht", "verstand", "hat verstanden", "comprendre"),
+  verb("kommen", "kommt", "kam", "ist gekommen", "venir"),
+  verb("bleiben", "bleibt", "blieb", "ist geblieben", "rester"),
+  verb("schreiben", "schreibt", "schrieb", "hat geschrieben", "écrire"),
+  verb("lesen", "liest", "las", "hat gelesen", "lire"),
 ];
