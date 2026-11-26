@@ -6,6 +6,7 @@ import { Pronouns } from "../../Pronouns.ts";
 export const Mettre: Verb = {
   infinitive: "mettre",
   group: VerbGroups.third,
+  pastParticiple: "mis",
   stems: {
     [Tenses.Imparfait]: "mett",
     [Tenses.PasseSimple]: "mi",

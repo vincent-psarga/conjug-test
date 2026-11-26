@@ -6,6 +6,8 @@ import { Pronouns } from "../../Pronouns.ts";
 export const Venir: Verb = {
   infinitive: "venir",
   group: VerbGroups.third,
+  pastParticiple: "venu",
+  auxiliary: "être",
   stems: {
     [Tenses.Imparfait]: "ven",
     [Tenses.Futur]: "viendr",

@@ -1,4 +1,7 @@
-import type { ExerciseRow } from "./application/services/ExerciseGenerator.ts";
+import {
+  type ExerciseRow,
+  rowPronoun,
+} from "./application/services/ExerciseGenerator.ts";
 import type { Tenses } from "./domain/models/Tenses.ts";
 import Cell from "./Cell.tsx";
 import { EXERCISES, type FrenchMode } from "./exercises.ts";
@@ -37,7 +40,7 @@ function ExerciseSheet({ mode, rows, tenses, hidden, showSolutions }: Props) {
           {/* Verbs repeat when only auxiliaries are selected: key by position. */}
           {rows.map((row, i) => (
             <tr key={i}>
-              <td>{cell(row.pronoun, conjuguer)}</td>
+              <td>{cell(rowPronoun(row, !conjuguer), conjuguer)}</td>
               <td>{cell(row.verb.infinitive, conjuguer)}</td>
               <td className="verb">{cell(row.form, !conjuguer)}</td>
               <td>{cell(row.tense, conjuguer)}</td>

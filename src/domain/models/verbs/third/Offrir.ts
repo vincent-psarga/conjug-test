@@ -6,6 +6,7 @@ import { Pronouns } from "../../Pronouns.ts";
 export const Offrir: Verb = {
   infinitive: "offrir",
   group: VerbGroups.third,
+  pastParticiple: "offert",
   stems: {
     [Tenses.Imparfait]: "offr",
     [Tenses.PasseSimple]: "offri",

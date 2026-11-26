@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Pronouns } from "../../domain/models/Pronouns.ts";
+import { Genders, Pronouns } from "../../domain/models/Pronouns.ts";
 import { Tenses } from "../../domain/models/Tenses.ts";
 import { VerbGroups } from "../../domain/models/VerbGroups.ts";
 import {
@@ -19,6 +19,7 @@ import {
   distributeEvenly,
   generateExercise,
   pickVerbs,
+  rowPronoun,
 } from "./ExerciseGenerator.ts";
 
 const countBy = <T>(values: T[]) => {
@@ -37,6 +38,11 @@ describe("conjugate", () => {
     [Tenses.Futur, "iront"],
     [Tenses.PasseSimple, "allèrent"],
     [Tenses.ConditionnelPresent, "iraient"],
+    [Tenses.PasseCompose, "sont allés"],
+    [Tenses.PlusQueParfait, "étaient allés"],
+    [Tenses.FuturAnterieur, "seront allés"],
+    [Tenses.PasseAnterieur, "furent allés"],
+    [Tenses.ConditionnelPasse, "seraient allés"],
   ])("uses the %s conjugator", (tense, expected) => {
     expect(conjugate(Aller, Pronouns.ils, tense)).toBe(expected);
   });
@@ -53,7 +59,12 @@ describe("conjugate", () => {
     for (const verb of verbs) {
       for (const tense of ALL_TENSES) {
         for (const pronoun of Object.values(Pronouns)) {
-          expect(conjugate(verb, pronoun, tense)).toMatch(/^\p{L}+$/u);
+          for (const gender of Object.values(Genders)) {
+            // compound tenses: auxiliary, then participle with its agreement
+            expect(conjugate(verb, pronoun, tense, gender)).toMatch(
+              /^\p{L}+( \p{L}+(\(e\))?s?)?$/u,
+            );
+          }
         }
       }
     }
@@ -180,7 +191,7 @@ describe("distributeEvenly", () => {
 });
 
 describe("generateExercise", () => {
-  it("uses the default tenses, without passé simple", () => {
+  it("uses every tense by default", () => {
     for (let run = 0; run < RUNS; run++) {
       const tenses = new Set(generateExercise().map((row) => row.tense));
 
@@ -225,7 +236,54 @@ describe("generateExercise", () => {
 
   it("fills each row with the conjugated form", () => {
     for (const row of generateExercise(ALL_TENSES)) {
-      expect(row.form).toBe(conjugate(row.verb, row.pronoun, row.tense));
+      expect(row.form).toBe(
+        conjugate(row.verb, row.pronoun, row.tense, row.gender),
+      );
     }
+  });
+
+  it("uses both genders", () => {
+    const genders = new Set(
+      Array.from({ length: RUNS }, () => generateExercise())
+        .flat()
+        .map((row) => row.gender),
+    );
+
+    expect(genders).toEqual(new Set(Object.values(Genders)));
+  });
+});
+
+describe("rowPronoun", () => {
+  const row = (pronoun: Pronouns, gender: Genders, tense: Tenses) => ({
+    verb: Aller,
+    pronoun,
+    gender,
+    tense,
+    form: conjugate(Aller, pronoun, tense, gender),
+  });
+
+  it.each([
+    [Pronouns.il, Genders.masculine, "il"],
+    [Pronouns.il, Genders.feminine, "elle"],
+    [Pronouns.ils, Genders.masculine, "ils"],
+    [Pronouns.ils, Genders.feminine, "elles"],
+    [Pronouns.je, Genders.feminine, "je"],
+  ])("shows %s in the %s as %s", (pronoun, gender, expected) => {
+    expect(rowPronoun(row(pronoun, gender, Tenses.Present))).toBe(expected);
+  });
+
+  it("keeps both genders when the form doesn't tell which one", () => {
+    expect(
+      rowPronoun(row(Pronouns.il, Genders.feminine, Tenses.Present), true),
+    ).toBe("il/elle/on");
+  });
+
+  it("gives the gender when the form tells it", () => {
+    expect(
+      rowPronoun(
+        row(Pronouns.ils, Genders.feminine, Tenses.PasseCompose),
+        true,
+      ),
+    ).toBe("elles");
   });
 });

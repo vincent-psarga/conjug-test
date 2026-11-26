@@ -6,6 +6,7 @@ import { Pronouns } from "../../Pronouns.ts";
 export const Recevoir: Verb = {
   infinitive: "recevoir",
   group: VerbGroups.third,
+  pastParticiple: "reçu",
   stems: {
     [Tenses.Imparfait]: "recev",
     [Tenses.Futur]: "recevr",

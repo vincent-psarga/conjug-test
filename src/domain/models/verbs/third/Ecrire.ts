@@ -6,6 +6,7 @@ import { Pronouns } from "../../Pronouns.ts";
 export const Ecrire: Verb = {
   infinitive: "écrire",
   group: VerbGroups.third,
+  pastParticiple: "écrit",
   stems: {
     [Tenses.Imparfait]: "écriv",
     [Tenses.PasseSimple]: "écrivi",

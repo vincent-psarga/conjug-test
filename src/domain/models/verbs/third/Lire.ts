@@ -6,6 +6,7 @@ import { Pronouns } from "../../Pronouns.ts";
 export const Lire: Verb = {
   infinitive: "lire",
   group: VerbGroups.third,
+  pastParticiple: "lu",
   stems: {
     [Tenses.Imparfait]: "lis",
     [Tenses.PasseSimple]: "lu",

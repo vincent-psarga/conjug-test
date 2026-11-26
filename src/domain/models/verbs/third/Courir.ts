@@ -6,6 +6,7 @@ import { Pronouns } from "../../Pronouns.ts";
 export const Courir: Verb = {
   infinitive: "courir",
   group: VerbGroups.third,
+  pastParticiple: "couru",
   stems: {
     [Tenses.Imparfait]: "cour",
     [Tenses.Futur]: "courr",

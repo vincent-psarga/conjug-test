@@ -6,6 +6,7 @@ import { Pronouns } from "../../Pronouns.ts";
 export const Tenir: Verb = {
   infinitive: "tenir",
   group: VerbGroups.third,
+  pastParticiple: "tenu",
   stems: {
     [Tenses.Imparfait]: "ten",
     [Tenses.Futur]: "tiendr",

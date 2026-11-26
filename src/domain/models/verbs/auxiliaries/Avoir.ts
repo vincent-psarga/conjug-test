@@ -6,6 +6,7 @@ import { Pronouns } from "../../Pronouns.ts";
 export const Avoir: Verb = {
   infinitive: "avoir",
   group: VerbGroups.auxiliaries,
+  pastParticiple: "eu",
   stems: {
     [Tenses.Imparfait]: "av",
     [Tenses.Futur]: "aur",

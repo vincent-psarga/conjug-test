@@ -6,6 +6,8 @@ import { Pronouns } from "../../Pronouns.ts";
 export const Aller: Verb = {
   infinitive: "aller",
   group: VerbGroups.third,
+  pastParticiple: "allé",
+  auxiliary: "être",
   stems: {
     [Tenses.Imparfait]: "all",
     [Tenses.Futur]: "ir",

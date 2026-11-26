@@ -6,6 +6,8 @@ import { Pronouns } from "../../Pronouns.ts";
 export const Sortir: Verb = {
   infinitive: "sortir",
   group: VerbGroups.third,
+  pastParticiple: "sorti",
+  auxiliary: "être",
   stems: {
     [Tenses.Imparfait]: "sort",
     [Tenses.PasseSimple]: "sorti",

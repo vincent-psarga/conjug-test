@@ -6,6 +6,7 @@ import { Pronouns } from "../../Pronouns.ts";
 export const Dormir: Verb = {
   infinitive: "dormir",
   group: VerbGroups.third,
+  pastParticiple: "dormi",
   stems: {
     [Tenses.Imparfait]: "dorm",
     [Tenses.PasseSimple]: "dormi",

@@ -6,6 +6,7 @@ import { Pronouns } from "../../Pronouns.ts";
 export const Prendre: Verb = {
   infinitive: "prendre",
   group: VerbGroups.third,
+  pastParticiple: "pris",
   stems: {
     [Tenses.Imparfait]: "pren",
     [Tenses.PasseSimple]: "pri",

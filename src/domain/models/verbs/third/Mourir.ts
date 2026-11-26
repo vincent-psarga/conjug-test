@@ -6,6 +6,8 @@ import { Pronouns } from "../../Pronouns.ts";
 export const Mourir: Verb = {
   infinitive: "mourir",
   group: VerbGroups.third,
+  pastParticiple: "mort",
+  auxiliary: "être",
   stems: {
     [Tenses.Imparfait]: "mour",
     [Tenses.Futur]: "mourr",

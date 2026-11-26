@@ -6,6 +6,7 @@ import { Pronouns } from "../../Pronouns.ts";
 export const Faire: Verb = {
   infinitive: "faire",
   group: VerbGroups.third,
+  pastParticiple: "fait",
   stems: {
     [Tenses.Imparfait]: "fais",
     [Tenses.Futur]: "fer",

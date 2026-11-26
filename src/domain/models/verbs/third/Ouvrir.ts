@@ -6,6 +6,7 @@ import { Pronouns } from "../../Pronouns.ts";
 export const Ouvrir: Verb = {
   infinitive: "ouvrir",
   group: VerbGroups.third,
+  pastParticiple: "ouvert",
   stems: {
     [Tenses.Imparfait]: "ouvr",
     [Tenses.PasseSimple]: "ouvri",

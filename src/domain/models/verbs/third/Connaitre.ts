@@ -6,6 +6,7 @@ import { Pronouns } from "../../Pronouns.ts";
 export const Connaitre: Verb = {
   infinitive: "connaître",
   group: VerbGroups.third,
+  pastParticiple: "connu",
   stems: {
     [Tenses.Imparfait]: "connaiss",
     [Tenses.PasseSimple]: "connu",

@@ -1,6 +1,10 @@
 import type { IConjugator } from "../../domain/services/IConjugator.ts";
 import type { Verb } from "../../domain/models/Verb.ts";
-import { Pronouns } from "../../domain/models/Pronouns.ts";
+import {
+  Genders,
+  Pronouns,
+  pronounLabel,
+} from "../../domain/models/Pronouns.ts";
 import { Tenses } from "../../domain/models/Tenses.ts";
 import { VerbGroups } from "../../domain/models/VerbGroups.ts";
 import {
@@ -16,25 +20,50 @@ import { ImparfaitConjugator } from "./ImparfaitConjugator.ts";
 import { FuturConjugator } from "./FuturConjugator.ts";
 import { PasseSimpleConjugator } from "./PasseSimpleConjugator.ts";
 import { ConditionnelPresentConjugator } from "./ConditionnelPresentConjugator.ts";
+import { CompoundConjugator } from "./CompoundConjugator.ts";
 
 export type ExerciseRow = {
   verb: Verb;
   pronoun: Pronouns;
+  // Decides between il and elle (ils and elles).
+  gender: Genders;
   tense: Tenses;
   form: string;
 };
 
+const present = new PresentConjugator();
+const imparfait = new ImparfaitConjugator();
+const futur = new FuturConjugator();
+const passeSimple = new PasseSimpleConjugator();
+const conditionnelPresent = new ConditionnelPresentConjugator();
+
 const CONJUGATORS: { [Tense in Tenses]: IConjugator<Tense> } = {
-  [Tenses.Present]: new PresentConjugator(),
-  [Tenses.Imparfait]: new ImparfaitConjugator(),
-  [Tenses.Futur]: new FuturConjugator(),
-  [Tenses.PasseSimple]: new PasseSimpleConjugator(),
-  [Tenses.ConditionnelPresent]: new ConditionnelPresentConjugator(),
+  [Tenses.Present]: present,
+  [Tenses.Imparfait]: imparfait,
+  [Tenses.Futur]: futur,
+  [Tenses.PasseSimple]: passeSimple,
+  [Tenses.ConditionnelPresent]: conditionnelPresent,
+  // Each compound tense puts its auxiliary in the matching simple tense.
+  [Tenses.PasseCompose]: new CompoundConjugator(Tenses.PasseCompose, present),
+  [Tenses.PlusQueParfait]: new CompoundConjugator(
+    Tenses.PlusQueParfait,
+    imparfait,
+  ),
+  [Tenses.FuturAnterieur]: new CompoundConjugator(Tenses.FuturAnterieur, futur),
+  [Tenses.PasseAnterieur]: new CompoundConjugator(
+    Tenses.PasseAnterieur,
+    passeSimple,
+  ),
+  [Tenses.ConditionnelPasse]: new CompoundConjugator(
+    Tenses.ConditionnelPasse,
+    conditionnelPresent,
+  ),
 };
 
 const PRONOUNS = Object.values(Pronouns);
+const GENDERS = Object.values(Genders);
 export const ALL_TENSES = Object.values(Tenses);
-export const DEFAULT_TENSES = [Tenses.Present, Tenses.Imparfait, Tenses.Futur];
+export const DEFAULT_TENSES = ALL_TENSES;
 export const ALL_GROUPS = Object.values(VerbGroups);
 
 export const ROWS_PER_EXERCISE = 20;
@@ -59,8 +88,23 @@ export function conjugate(
   verb: Verb,
   pronoun: Pronouns,
   tense: Tenses,
+  gender: Genders = Genders.masculine,
 ): string {
-  return CONJUGATORS[tense].conjugate(verb, pronoun);
+  return CONJUGATORS[tense].conjugate(verb, pronoun, gender);
+}
+
+const drawGender = () => GENDERS[Math.floor(Math.random() * GENDERS.length)];
+
+// The pronoun of a row: il or elle, ils or elles. With `whenTold`, it stays
+// il/elle/on (ils/elles) unless the form tells the gender (elle est partie),
+// for exercises where the student finds the pronoun from the form.
+export function rowPronoun(row: ExerciseRow, whenTold = false): string {
+  if (whenTold) {
+    const otherGender = GENDERS.find((gender) => gender !== row.gender)!;
+    const otherForm = conjugate(row.verb, row.pronoun, row.tense, otherGender);
+    if (otherForm === row.form) return row.pronoun;
+  }
+  return pronounLabel(row.pronoun, row.gender);
 }
 
 // How many rows each selected group gets:
@@ -170,13 +214,14 @@ function assignWithoutRepeats(
       ),
     );
     for (const { pronoun, tense } of candidates) {
-      const form = conjugate(verbs[i], pronoun, tense);
+      const gender = drawGender();
+      const form = conjugate(verbs[i], pronoun, tense, gender);
       if (usedForms.has(form)) continue;
 
       usedForms.add(form);
       pronounsLeft.set(pronoun, pronounsLeft.get(pronoun)! - 1);
       tensesLeft.set(tense, tensesLeft.get(tense)! - 1);
-      rows[i] = { verb: verbs[i], pronoun, tense, form };
+      rows[i] = { verb: verbs[i], pronoun, gender, tense, form };
       if (place(i + 1)) return true;
       usedForms.delete(form);
       pronounsLeft.set(pronoun, pronounsLeft.get(pronoun)! + 1);
@@ -195,7 +240,9 @@ function canAvoidRepeats(verbs: readonly Verb[], tenses: readonly Tenses[]) {
     ([verb, count]) =>
       new Set(
         tenses.flatMap((tense) =>
-          PRONOUNS.map((pronoun) => conjugate(verb, pronoun, tense)),
+          PRONOUNS.flatMap((pronoun) =>
+            GENDERS.map((gender) => conjugate(verb, pronoun, tense, gender)),
+          ),
         ),
       ).size >= count,
   );
@@ -226,6 +273,8 @@ export function generateExercise(
   return verbs.map((verb, i) => {
     const pronoun = pronouns[i];
     const tense = rowTenses[i];
-    return { verb, pronoun, tense, form: conjugate(verb, pronoun, tense) };
+    const gender = drawGender();
+    const form = conjugate(verb, pronoun, tense, gender);
+    return { verb, pronoun, gender, tense, form };
   });
 }

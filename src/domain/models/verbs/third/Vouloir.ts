@@ -6,6 +6,7 @@ import { Pronouns } from "../../Pronouns.ts";
 export const Vouloir: Verb = {
   infinitive: "vouloir",
   group: VerbGroups.third,
+  pastParticiple: "voulu",
   stems: {
     [Tenses.Imparfait]: "voul",
     [Tenses.Futur]: "voudr",

@@ -6,6 +6,7 @@ import { Pronouns } from "../../Pronouns.ts";
 export const Devoir: Verb = {
   infinitive: "devoir",
   group: VerbGroups.third,
+  pastParticiple: "dû",
   stems: {
     [Tenses.Imparfait]: "dev",
     [Tenses.Futur]: "devr",

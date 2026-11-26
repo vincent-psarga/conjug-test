@@ -6,6 +6,7 @@ import { Pronouns } from "../../Pronouns.ts";
 export const Savoir: Verb = {
   infinitive: "savoir",
   group: VerbGroups.third,
+  pastParticiple: "su",
   stems: {
     [Tenses.Imparfait]: "sav",
     [Tenses.Futur]: "saur",

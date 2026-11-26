@@ -6,6 +6,7 @@ import { Pronouns } from "../../Pronouns.ts";
 export const Croire: Verb = {
   infinitive: "croire",
   group: VerbGroups.third,
+  pastParticiple: "cru",
   stems: {
     [Tenses.Imparfait]: "croy",
     [Tenses.PasseSimple]: "cru",

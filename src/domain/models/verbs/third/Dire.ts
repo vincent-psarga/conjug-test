@@ -6,6 +6,7 @@ import { Pronouns } from "../../Pronouns.ts";
 export const Dire: Verb = {
   infinitive: "dire",
   group: VerbGroups.third,
+  pastParticiple: "dit",
   stems: {
     [Tenses.Imparfait]: "dis",
     [Tenses.PasseSimple]: "di",
